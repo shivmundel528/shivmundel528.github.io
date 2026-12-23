@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Mundel | AI Trainer, Evaluator & Bilingual Generalist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    header .tagline {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    header .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    /* Cards / Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      margin-bottom: 0;
+    }
+
+    /* Experience Timeline */
+    .job {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .job-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .job-date {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .job-company {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .job ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .job li {
+      margin-bottom: 8px;
+    }
+
+    /* Languages Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }.pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .pill strong {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      header {
+        padding: 44px 0 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Shiv Mundel</h1>
+      <div class="tagline">AI Generalist • LLM Evaluator & Trainer (Hindi & English)</div>
+      <div class="meta">
+        Jodhpur / Nagaur, Rajasthan &nbsp;|&nbsp;
+        <a href="tel:+917427071232">+91 7427071232</a> &nbsp;|&nbsp;
+        <a href="mailto:shivmundel528@gmail.com">shivmundel528@gmail.com</a>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="mailto:shivmundel528@gmail.com">Email Me</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/shivmundel528" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="summary">
+      <h2>Professional Summary</h2>
+      <p>
+        Detail-oriented <strong>AI Generalist, Evaluator, and Trainer of AI models (Hindi & English)</strong> with hands-on experience in training, evaluating, and fine-tuning Large Language Models (LLMs). Skilled in Reinforcement Learning from Human Feedback (RLHF), Supervised Fine-Tuning (SFT), prompt engineering, multimodal data annotation, and verbatim audio/video transcription. Combines strong analytical reasoning (B.Sc. Mathematics) with technical proficiency in HTML, CSS, JavaScript, Python, and React (M.Sc. in Data Science, pursuing) to evaluate code snippets, detect AI hallucinations, and deliver high-accuracy human feedback.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Core AI & Generalist Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Training of AI Models</h3>
+          <p>Evaluating and comparing AI responses and correcting them to deliver a better, more human-aligned user experience.</p>
+        </div>
+        <div class="card">
+          <h3>LLM Evaluation & RLHF</h3>
+          <p>Side-by-side response ranking, rubric-based grading, fact-checking, hallucination detection, tone/safety alignment, and detailed justification critiques (Hindi & English).</p>
+        </div>
+        <div class="card">
+          <h3>Prompt Engineering & Red Teaming</h3>
+          <p>Crafting complex multi-turn prompts, adversarial testing, edge-case generation, and SFT gold-standard response writing.</p>
+        </div>
+        <div class="card">
+          <h3>Data Annotation & Labeling</h3>
+          <p>Text classification, named entity recognition (NER), sentiment analysis, image/video tagging, and bounding-box verification across multimodal datasets.</p>
+        </div>
+        <div class="card">
+          <h3>Translation & Verbatim Transcription</h3>
+          <p>High-accuracy English-to-Hindi and Hindi-to-English localization, cultural nuance adaptation, speaker diarization, and timestamped audio/video transcription.</p>
+        </div>
+        <div class="card">
+          <h3>Front-End & Code Evaluation</h3>
+          <p>HTML5, CSS3, JavaScript, React, Git, Python, and GitHub — reviewing AI-generated front-end code, debugging UI/UX issues, and validating logic.</p>
+        </div>
+        <div class="card">
+          <h3>Office & Operations</h3>
+          <p>Microsoft Excel (data analysis, reporting), Word, PowerPoint, and GeM Portal bid/tender management.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2><div class="job">
+        <div class="job-header">
+          <div class="job-title">AI Trainer & Bilingual Generalist (Freelance)</div>
+          <div class="job-date">2025 – Present</div>
+        </div>
+        <div class="job-company">Online Platforms</div>
+        <ul>
+          <li><strong>RLHF & Model Response Evaluation:</strong> Evaluated, rated, and ranked thousands of AI-generated responses in Hindi and English with 95% accuracy/rubric adherence based on helpfulness, truthfulness, instruction-following, and safety guidelines.</li>
+          <li><strong>Rubric Critiques & SFT:</strong> Wrote comprehensive rationales explaining model errors and crafted ideal human-written responses to improve LLM reasoning and linguistic fluency.</li>
+          <li><strong>Translation & Transcription:</strong> Executed nuanced English–Hindi translations and verbatim audio/video transcriptions with accurate pause and speaker tagging for speech and language models.</li>
+          <li><strong>Front-End Code Review:</strong> Identified bugs in HTML, CSS, and JavaScript outputs and suggested clean, responsive fixes for coding-related AI prompts.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">GeM Tendering Specialist</div>
+          <div class="job-date">2025 – 2026</div>
+        </div>
+        <p style="font-size: 0.95rem; margin-bottom: 0;">
+          Managed complete manpower contract operations across India (Junior Engineer, DEO, Clerk, Mason, MTS, Supervisor Security, etc.) and end-to-end tender lifecycle including EPF, ESI, Payroll, and Salary Sheets on the Government e-Marketplace (GeM) portal—covering bid documentation, technical compliance verification, catalog uploads, and post-award execution.
+        </p>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Computer Operator</div>
+          <div class="job-date">2023 – 2025</div>
+        </div>
+        <div class="job-company">M/S Sai Traders & Contractors</div>
+        <ul>
+          <li>Handled system operations in a clay trading company including daily data entry, account record management, and spreadsheet reporting for material import-export and labor sheets using MS Excel and Word with high speed and accuracy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education & Certifications</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>M.Sc. in Data Science</h3>
+          <p>Shoolini University <em>(Pursuing)</em></p>
+        </div>
+        <div class="card">
+          <h3>B.Sc. in Mathematics</h3>
+          <p>Maharshi Dayanand Saraswati University (MDSU), Ajmer (2023)</p>
+        </div>
+        <div class="card">
+          <h3>RS-CIT Certification</h3>
+          <p>VMOU, Kota (2021)</p>
+        </div>
+        <div class="card">
+          <h3>Senior Secondary / Matriculation</h3>
+          <p>CBSE, Delhi (2017)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <h2>Languages</h2>
+      <div class="pills">
+        <div class="pill"><strong>English:</strong> Full Professional Proficiency</div>
+        <div class="pill"><strong>Hindi:</strong> Native / Bilingual (Devanagari & Hinglish)</div>
+        <div class="pill"><strong>Rajasthani:</strong> Native</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Shiv Mundel • Hosted on GitHub Pages
+  </footer>
+</body>
+</html>
