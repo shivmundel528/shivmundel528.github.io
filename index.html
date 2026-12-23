@@ -3,15 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiv Mundel | AI Trainer, Evaluator & Bilingual Generalist</title>
+  <title>Shiv Mundel — AI Trainer, LLM Evaluator & Bilingual Generalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f1f5f9;
+      --bg: #050507;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
+      --accent-1: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #c084fc;
+      --green: #34d399;
     }
 
     * {
@@ -20,359 +28,746 @@
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+    html {
+      scroll-behavior: smooth;
     }
 
-    a {
-      color: var(--accent);
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Grid & Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .glow-1 {
+      top: -200px;
+      left: 50%;
+      transform: translateX(-60%);
+      background: radial-gradient(circle, var(--accent-1), transparent 70%);
+    }
+
+    .glow-2 {
+      top: 120px;
+      right: -180px;
+      background: radial-gradient(circle, var(--accent-3), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(-55%, 0) scale(1); }
+      to { transform: translate(-45%, 40px) scale(1.1); }
+    }
+
+    /* Glass Navbar */
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 820px);
+      background: rgba(10, 10, 14, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
+    .nav-logo span {
+      color: var(--accent-1);
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
     }
 
-    /* Header / Hero */
-    header {
-      padding: 64px 0 40px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    header .tagline {
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 16px;
-    }
-
-    header .meta {
+    .nav-links a {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 24px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
 
-    .btn-group {
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--text);
+      color: #050507;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 165px 0 90px;
+      text-align: center;
+    }.status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
       font-size: 0.95rem;
       font-weight: 600;
-      transition: opacity 0.2s ease;
+      text-decoration: none;
+      transition: all 0.25s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0f172a;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #050507;
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
     }
 
-    .btn-secondary {
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-glass {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
     }
 
-    .btn:hover {
-      opacity: 0.9;
-      text-decoration: none;
+    .btn-glass:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
     }
 
-    /* Sections */
-    section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      margin-bottom: 20px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    h2::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 20px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    p {
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    /* Cards / Grid */
-    .grid {
+    /* Metrics Strip */
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 80px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-1);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+    /* Bento Grid with Spotlight Hover */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .card {
+    .bento-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.3s ease;
+    }.bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        400px circle at var(--x, 50%) var(--y, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      padding: 20px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
     }
 
-    .card h3 {
-      font-size: 1.05rem;
-      color: var(--accent);
-      margin-bottom: 8px;
+    .bento-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
     }
 
-    .card p {
+    .bento-card p {
+      color: var(--muted);
       font-size: 0.93rem;
-      margin-bottom: 0;
+      line-height: 1.65;
     }
 
     /* Experience Timeline */
-    .job {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 16px;
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .job-header {
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      transition: border-color 0.3s;
+    }
+
+    .exp-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .exp-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 6px;
     }
 
-    .job-title {
-      font-size: 1.15rem;
+    .exp-role {
+      font-size: 1.22rem;
       font-weight: 600;
-      color: var(--text);
     }
 
-    .job-date {
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 500;
+    .exp-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-1);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
-    .job-company {
-      font-size: 0.95rem;
+    .exp-meta {
       color: var(--muted);
-      margin-bottom: 12px;
-      font-style: italic;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
-    .job ul {
-      padding-left: 20px;
+    .exp-card ul {
+      padding-left: 18px;
       color: #cbd5e1;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    .job li {
+    .exp-card li {
+      margin-bottom: 9px;
+    }
+
+    /* Education & Languages */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .edu-year {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
-    /* Languages Pills */
-    .pills {
+    .edu-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lang-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-    }.pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      color: var(--text);
+      margin-top: 28px;
     }
 
-    .pill strong {
-      color: var(--accent);
+    .lang-chip {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .lang-chip span {
+      color: var(--accent-1);
+      font-weight: 600;
+    }
+
+    /* CTA Footer Box */
+    .cta-box {
+      margin: 56px 0 40px;
+      padding: 56px 28px;
+      border-radius: 28px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.12), transparent 65%), var(--surface);
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 1rem;
     }
 
     footer {
       text-align: center;
-      padding: 32px 20px;
+      padding: 28px 20px 44px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border-top: 1px solid var(--border);
-      margin-top: 20px;
+    }/* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2rem;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .bento {
+        grid-template-columns: 1fr;
       }
-      header {
-        padding: 44px 0 32px;
+      .span-2 {
+        grid-column: span 1;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 135px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Shiv Mundel</h1>
-      <div class="tagline">AI Generalist • LLM Evaluator & Trainer (Hindi & English)</div>
-      <div class="meta">
-        Jodhpur / Nagaur, Rajasthan &nbsp;|&nbsp;
-        <a href="tel:+917427071232">+91 7427071232</a> &nbsp;|&nbsp;
-        <a href="mailto:shivmundel528@gmail.com">shivmundel528@gmail.com</a>
-      </div>
-      <div class="btn-group">
-        <a class="btn btn-primary" href="mailto:shivmundel528@gmail.com">Email Me</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/shivmundel528" target="_blank" rel="noopener">LinkedIn Profile</a>
-      </div>
-    </div>
-  </header>
+  <div class="bg-grid"></div>
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+
+  <!-- Floating Glass Navbar -->
+  <nav>
+    <a href="#" class="nav-logo">Shiv Mundel<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a href="mailto:shivmundel528@gmail.com" class="nav-cta">Let's Talk</a>
+  </nav>
 
   <main class="container">
-    <section id="summary">
-      <h2>Professional Summary</h2>
+    <!-- Hero -->
+    <section class="hero reveal visible">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Available for AI Training &amp; Evaluation Projects
+      </div>
+      <h1>
+        Training Better AI<br />
+        With <span class="gradient-text">Human Precision.</span>
+      </h1>
       <p>
-        Detail-oriented <strong>AI Generalist, Evaluator, and Trainer of AI models (Hindi & English)</strong> with hands-on experience in training, evaluating, and fine-tuning Large Language Models (LLMs). Skilled in Reinforcement Learning from Human Feedback (RLHF), Supervised Fine-Tuning (SFT), prompt engineering, multimodal data annotation, and verbatim audio/video transcription. Combines strong analytical reasoning (B.Sc. Mathematics) with technical proficiency in HTML, CSS, JavaScript, Python, and React (M.Sc. in Data Science, pursuing) to evaluate code snippets, detect AI hallucinations, and deliver high-accuracy human feedback.
+        I'm <strong>Shiv Mundel</strong> — a bilingual (Hindi &amp; English) AI Generalist, LLM Evaluator, and Front-End Code Reviewer specializing in RLHF, SFT, prompt engineering, and multimodal data annotation.
       </p>
-    </section>
-
-    <section id="skills">
-      <h2>Core AI & Generalist Skills</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Training of AI Models</h3>
-          <p>Evaluating and comparing AI responses and correcting them to deliver a better, more human-aligned user experience.</p>
-        </div>
-        <div class="card">
-          <h3>LLM Evaluation & RLHF</h3>
-          <p>Side-by-side response ranking, rubric-based grading, fact-checking, hallucination detection, tone/safety alignment, and detailed justification critiques (Hindi & English).</p>
-        </div>
-        <div class="card">
-          <h3>Prompt Engineering & Red Teaming</h3>
-          <p>Crafting complex multi-turn prompts, adversarial testing, edge-case generation, and SFT gold-standard response writing.</p>
-        </div>
-        <div class="card">
-          <h3>Data Annotation & Labeling</h3>
-          <p>Text classification, named entity recognition (NER), sentiment analysis, image/video tagging, and bounding-box verification across multimodal datasets.</p>
-        </div>
-        <div class="card">
-          <h3>Translation & Verbatim Transcription</h3>
-          <p>High-accuracy English-to-Hindi and Hindi-to-English localization, cultural nuance adaptation, speaker diarization, and timestamped audio/video transcription.</p>
-        </div>
-        <div class="card">
-          <h3>Front-End & Code Evaluation</h3>
-          <p>HTML5, CSS3, JavaScript, React, Git, Python, and GitHub — reviewing AI-generated front-end code, debugging UI/UX issues, and validating logic.</p>
-        </div>
-        <div class="card">
-          <h3>Office & Operations</h3>
-          <p>Microsoft Excel (data analysis, reporting), Word, PowerPoint, and GeM Portal bid/tender management.</p>
-        </div>
+      <div class="hero-actions">
+        <a href="mailto:shivmundel528@gmail.com" class="btn btn-primary">Email Me ↗</a>
+        <a href="https://www.linkedin.com/in/shivmundel528" target="_blank" rel="noopener" class="btn btn-glass">LinkedIn Profile</a>
+        <a href="tel:+917427071232" class="btn btn-glass">+91 7427071232</a>
       </div>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2><div class="job">
-        <div class="job-header">
-          <div class="job-title">AI Trainer & Bilingual Generalist (Freelance)</div>
-          <div class="job-date">2025 – Present</div>
-        </div>
-        <div class="job-company">Online Platforms</div>
-        <ul>
-          <li><strong>RLHF & Model Response Evaluation:</strong> Evaluated, rated, and ranked thousands of AI-generated responses in Hindi and English with 95% accuracy/rubric adherence based on helpfulness, truthfulness, instruction-following, and safety guidelines.</li>
-          <li><strong>Rubric Critiques & SFT:</strong> Wrote comprehensive rationales explaining model errors and crafted ideal human-written responses to improve LLM reasoning and linguistic fluency.</li>
-          <li><strong>Translation & Transcription:</strong> Executed nuanced English–Hindi translations and verbatim audio/video transcriptions with accurate pause and speaker tagging for speech and language models.</li>
-          <li><strong>Front-End Code Review:</strong> Identified bugs in HTML, CSS, and JavaScript outputs and suggested clean, responsive fixes for coding-related AI prompts.</li>
-        </ul>
+    <!-- Metrics -->
+    <div class="stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Accuracy &amp; Rubric Adherence</div>
       </div>
-
-      <div class="job">
-        <div class="job-header">
-          <div class="job-title">GeM Tendering Specialist</div>
-          <div class="job-date">2025 – 2026</div>
-        </div>
-        <p style="font-size: 0.95rem; margin-bottom: 0;">
-          Managed complete manpower contract operations across India (Junior Engineer, DEO, Clerk, Mason, MTS, Supervisor Security, etc.) and end-to-end tender lifecycle including EPF, ESI, Payroll, and Salary Sheets on the Government e-Marketplace (GeM) portal—covering bid documentation, technical compliance verification, catalog uploads, and post-award execution.
-        </p>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Languages (EN • HI • RJ)</div>
       </div>
+      <div class="stat-card">
+        <div class="stat-num">RLHF &amp; SFT</div>
+        <div class="stat-label">Core LLM Training Focus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">M.Sc. DS</div>
+        <div class="stat-label">Shoolini University (Pursuing)</div>
+      </div>
+    </div>
 
-      <div class="job">
-        <div class="job-header">
-          <div class="job-title">Computer Operator</div>
-          <div class="job-date">2023 – 2025</div>
+    <!-- Skills Bento -->
+    <section id="skills" class="reveal">
+      <div class="section-kicker">Expertise</div>
+      <h2 class="section-title">Core AI &amp; Technical Skills</h2>
+      <p class="section-sub">Combining strong analytical reasoning (B.Sc. Mathematics) with hands-on LLM evaluation and front-end code debugging.</p>
+
+      <div class="bento">
+        <div class="bento-card span-2">
+          <div class="card-icon">⚡</div>
+          <h3>LLM Evaluation, RLHF &amp; SFT</h3>
+          <p>Side-by-side response ranking, rubric-based grading, fact-checking, hallucination detection, tone/safety alignment, and writing detailed justification critiques and gold-standard human responses in both Hindi and English.</p>
         </div>
-        <div class="job-company">M/S Sai Traders & Contractors</div>
-        <ul>
-          <li>Handled system operations in a clay trading company including daily data entry, account record management, and spreadsheet reporting for material import-export and labor sheets using MS Excel and Word with high speed and accuracy.</li>
-        </ul>
+        <div class="bento-card">
+          <div class="card-icon">🧠</div>
+          <h3>Prompt Engineering</h3>
+          <p>Multi-turn prompts, adversarial testing, red teaming, and edge-case generation to expose model blind spots.</p>
+        </div>
+        <div class="bento-card">
+          <div class="card-icon">🎙️</div>
+          <h3>Translation &amp; Transcription</h3>
+          <p>Nuanced English–Hindi localization, cultural adaptation, speaker diarization, and verbatim timestamped audio/video transcription.</p></div>
+        <div class="bento-card">
+          <div class="card-icon">🏷️</div>
+          <h3>Data Annotation</h3>
+          <p>Text classification, NER, sentiment analysis, image/video tagging, and bounding-box verification across multimodal datasets.</p>
+        </div>
+        <div class="bento-card">
+          <div class="card-icon">💻</div>
+          <h3>Front-End &amp; Code Review</h3>
+          <p>HTML5, CSS3, JavaScript, React, Python, Git &amp; GitHub — reviewing AI-generated code, debugging UI/UX, and validating logic.</p>
+        </div>
+        <div class="bento-card span-2">
+          <div class="card-icon">📊</div>
+          <h3>Office &amp; Operations Management</h3>
+          <p>Advanced Microsoft Excel (data analysis, MIS reporting), Word, PowerPoint, and end-to-end Government e-Marketplace (GeM) portal bid &amp; tender lifecycle management.</p>
+        </div>
       </div>
     </section>
 
-    <section id="education">
-      <h2>Education & Certifications</h2>
-      <div class="grid">
-        <div class="card">
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <div class="section-kicker">Career</div>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-sub">Proven track record across AI model training, government tendering operations, and data management.</p>
+
+      <div class="timeline">
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">AI Trainer &amp; Bilingual Generalist (Freelance)</div>
+            <div class="exp-pill">2025 – Present</div>
+          </div>
+          <div class="exp-meta">Online Platforms • Remote</div>
+          <ul>
+            <li><strong>RLHF &amp; Model Response Evaluation:</strong> Evaluated, rated, and ranked thousands of AI-generated responses in Hindi and English with 95% accuracy/rubric adherence across helpfulness, truthfulness, instruction-following, and safety.</li>
+            <li><strong>Rubric Critiques &amp; SFT:</strong> Wrote comprehensive rationales explaining model errors and crafted ideal human-written responses to improve LLM reasoning and linguistic fluency.</li>
+            <li><strong>Translation &amp; Verbatim Transcription:</strong> Delivered nuanced English–Hindi translations and timestamped transcriptions with accurate pause and speaker tagging.</li>
+            <li><strong>Front-End Code Review:</strong> Identified bugs in HTML, CSS, and JavaScript outputs and provided clean, responsive fixes for coding-related AI prompts.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">GeM Tendering Specialist</div>
+            <div class="exp-pill">2025 – 2026</div>
+          </div>
+          <div class="exp-meta">Government e-Marketplace (GeM) Portal • All India Manpower Contracts</div>
+          <ul>
+            <li>Managed full contract operations across India covering roles including Junior Engineer, DEO, Clerk, Mason, MTS, and Supervisor Security.</li>
+            <li>Handled end-to-end tender lifecycle including EPF, ESI, Payroll, Salary Sheets, bid documentation, technical compliance verification, catalog uploads, and post-award execution.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Computer Operator</div>
+            <div class="exp-pill">2023 – 2025</div>
+          </div>
+          <div class="exp-meta">M/S Sai Traders &amp; Contractors</div>
+          <ul>
+            <li>Managed daily data entry, account records, material import-export spreadsheet reporting, and labor sheets using MS Excel and Word with high speed and accuracy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="reveal">
+      <div class="section-kicker">Background</div>
+      <h2 class="section-title">Education &amp; Languages</h2><div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-year">Pursuing</div>
           <h3>M.Sc. in Data Science</h3>
-          <p>Shoolini University <em>(Pursuing)</em></p>
+          <p>Shoolini University</p>
         </div>
-        <div class="card">
+        <div class="edu-card">
+          <div class="edu-year">2023</div>
           <h3>B.Sc. in Mathematics</h3>
-          <p>Maharshi Dayanand Saraswati University (MDSU), Ajmer (2023)</p>
+          <p>MDSU, Ajmer</p>
         </div>
-        <div class="card">
+        <div class="edu-card">
+          <div class="edu-year">2021</div>
           <h3>RS-CIT Certification</h3>
-          <p>VMOU, Kota (2021)</p>
+          <p>VMOU, Kota</p>
         </div>
-        <div class="card">
-          <h3>Senior Secondary / Matriculation</h3>
-          <p>CBSE, Delhi (2017)</p>
+        <div class="edu-card">
+          <div class="edu-year">2017</div>
+          <h3>Senior Secondary</h3>
+          <p>CBSE, Delhi</p>
         </div>
+      </div>
+
+      <div class="lang-row">
+        <div class="lang-chip"><span>English:</span> Full Professional Proficiency</div>
+        <div class="lang-chip"><span>Hindi:</span> Native / Bilingual (Devanagari &amp; Hinglish)</div>
+        <div class="lang-chip"><span>Rajasthani:</span> Native</div>
       </div>
     </section>
 
-    <section id="languages">
-      <h2>Languages</h2>
-      <div class="pills">
-        <div class="pill"><strong>English:</strong> Full Professional Proficiency</div>
-        <div class="pill"><strong>Hindi:</strong> Native / Bilingual (Devanagari & Hinglish)</div>
-        <div class="pill"><strong>Rajasthani:</strong> Native</div>
+    <!-- Bottom CTA -->
+    <div class="cta-box reveal">
+      <h2>Let's Build Smarter AI Together</h2>
+      <p>Jodhpur / Nagaur, Rajasthan • Open to remote bilingual &amp; technical AI projects worldwide.</p>
+      <div class="hero-actions">
+        <a href="mailto:shivmundel528@gmail.com" class="btn btn-primary">shivmundel528@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shivmundel528" target="_blank" rel="noopener" class="btn btn-glass">Connect on LinkedIn</a>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
-    &copy; 2026 Shiv Mundel • Hosted on GitHub Pages
+    &copy; 2026 Shiv Mundel • Built with modern HTML, CSS &amp; JS
   </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Spotlight hover effect on bento cards
+    document.querySelectorAll(".bento-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--x", ${e.clientX - rect.left}px);
+        card.style.setProperty("--y", ${e.clientY - rect.top}px);
+      });
+    });
+  </script>
 </body>
 </html>
